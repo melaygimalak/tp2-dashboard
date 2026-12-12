@@ -1,0 +1,184 @@
+/* 1. Variables CSS */
+:root {
+    --couleur-principale: #263b5e;
+    --couleur-secondaire: #e8eef5;
+    --couleur-texte: #263238;
+    --couleur-accent: #4a90a4;
+    --couleur-blanc: #ffffff;
+    --couleur-erreur: #d93025;
+
+    --espace-petit: 0.5rem;
+    --espace-moyen: 1rem;
+    --espace-grand: 2rem;
+
+    --arrondi: 0.6rem;
+}
+
+/* 2. Reset */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: var(--espace-moyen);
+    font-family: Arial, sans-serif;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-secondaire);
+}
+
+h1, h2 {
+    color: var(--couleur-principale);
+}
+
+/* 3. Formulaires */
+form {
+    max-width: 28rem;
+    margin: var(--espace-grand) auto;
+    padding: var(--espace-grand);
+    background-color: var(--couleur-blanc);
+    border-radius: var(--arrondi);
+}
+
+label {
+    display: block;
+    margin-top: var(--espace-moyen);
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: var(--espace-petit);
+    border: 1px solid var(--couleur-texte);
+    border-radius: var(--arrondi);
+}
+
+button {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: var(--espace-grand);
+    background-color: var(--couleur-principale);
+    color: var(--couleur-blanc);
+    border: none;
+    border-radius: var(--arrondi);
+    cursor: pointer;
+}
+
+a {
+    color: var(--couleur-accent);
+}
+
+.erreur {
+    display: block;
+    color: var(--couleur-erreur);
+}
+
+[aria-invalid="true"] {
+    border: 2px solid var(--couleur-erreur);
+}
+
+:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 3px;
+}
+
+/* 4. Dashboard */
+.dashboard__entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--couleur-principale);
+    padding: var(--espace-grand);
+}
+
+.dashboard__entete h1 {
+    color: var(--couleur-blanc);
+}
+
+.dashboard__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-moyen);
+    padding: var(--espace-moyen);
+}
+
+.dashboard__statistiques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-moyen);
+}
+
+.dashboard__carte {
+    background-color: var(--couleur-blanc);
+    padding: var(--espace-grand);
+    border-radius: var(--arrondi);
+    text-align: center;
+}
+
+.dashboard__valeur {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: var(--couleur-accent);
+}
+
+.dashboard__graphiques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-moyen);
+    margin-top: var(--espace-grand);
+}
+
+.dashboard__graphique {
+    position: relative;
+    height: 18rem;
+    padding: var(--espace-moyen);
+    background-color: var(--couleur-blanc);
+    border-radius: var(--arrondi);
+}
+
+.dashboard__inscriptions {
+    margin-top: var(--espace-grand);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--couleur-blanc);
+}
+
+th, td {
+    padding: var(--espace-moyen);
+    border: 1px solid var(--couleur-secondaire);
+    text-align: left;
+}
+
+th {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-blanc);
+}
+
+/* 5. Tablettes */
+@media (min-width: 768px) {
+    .dashboard__statistiques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard__graphiques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 6. Ordinateurs */
+@media (min-width: 1024px) {
+    .dashboard__statistiques {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .dashboard__contenu {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--espace-grand);
+    }
+}

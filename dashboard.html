@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+    <header class="dashboard__entete">
+        <h1>Dashboard Étudiants</h1>
+        <a href="login.html">Déconnexion</a>
+    </header>
+
+    <nav class="dashboard__menu">
+        <a href="dashboard.html">Accueil</a>
+        <a href="login.html">Connexion</a>
+        <a href="register.html">Inscription</a>
+    </nav>
+
+    <main class="dashboard__contenu">
+
+        <section class="dashboard__statistiques">
+
+            <div class="dashboard__carte">
+                <h2>Étudiants</h2>
+                <p class="dashboard__valeur">124</p>
+            </div>
+
+            <div class="dashboard__carte">
+                <h2>Présence</h2>
+                <p class="dashboard__valeur">92 %</p>
+            </div>
+
+            <div class="dashboard__carte">
+                <h2>Moyenne</h2>
+                <p class="dashboard__valeur">13,4</p>
+            </div>
+
+            <div class="dashboard__carte">
+                <h2>TP rendus</h2>
+                <p class="dashboard__valeur">87 %</p>
+            </div>
+
+        </section>
+
+        <section class="dashboard__graphiques">
+
+            <div class="dashboard__graphique">
+                <h2>Inscriptions par mois</h2>
+                <canvas id="graph-inscriptions"></canvas>
+            </div>
+
+            <div class="dashboard__graphique">
+                <h2>Répartition par filière</h2>
+                <canvas id="graph-filieres"></canvas>
+            </div>
+
+        </section>
+
+        <section class="dashboard__inscriptions">
+
+            <h2>Dernières inscriptions</h2>
+
+            <table>
+                <caption>Les 5 dernières inscriptions</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Filière</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Ahmed</td>
+                        <td>Informatique</td>
+                        <td>01/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Salma</td>
+                        <td>Réseaux</td>
+                        <td>02/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Youssef</td>
+                        <td>Informatique</td>
+                        <td>02/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Maryam</td>
+                        <td>Gestion</td>
+                        <td>03/12/2026</td>
+                    </tr>
+
+                    <tr>
+                        <td>Imane</td>
+                        <td>Réseaux</td>
+                        <td>03/12/2026</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
